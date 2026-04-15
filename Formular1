@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AHO Rechner - Brandschutzkonzept</title>
+    <style>
+        :root {
+            --brand-red: #e3000b;
+            --brand-black: #000000;
+            --page-bg: transparent;
+            --text-color: #333333;
+            --text-light: #777777;
+            --border-color: #eaeaea;
+            --font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--page-bg);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px 0;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: auto;
+            background: transparent;
+        }
+        h1 {
+            color: var(--brand-black);
+            text-align: center;
+            font-size: 2.2em;
+            font-weight: 300;
+            margin-top: 0;
+            margin-bottom: 5px;
+            line-height: 1.3;
+        }
+        .main-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+        h2 {
+            color: var(--brand-black);
+            font-size: 1.6em;
+            font-weight: 400;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: var(--brand-red);
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .year-selector {
+            text-align: center;
+            margin-bottom: 40px;
+            background: #fafafa;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        .sp-box, .personalization-box {
+            background: #fafafa;
+            padding: 30px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 40px;
+        }
+
+        /* Zweispaltiges Layout */
+        .two-columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            column-gap: 40px;
+            row-gap: 5px;
+        }
+
+        .checkbox-group label {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 14px;
+            cursor: pointer;
+            color: #444;
+            width: 100%;
+        }
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 10px;
+            accent-color: var(--brand-black);
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .sp-numbers-container {
+            max-width: 500px;
+            margin-bottom: 20px;
+        }
+        .sp-number-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #444;
+        }
+        .sp-number-row input[type="number"] {
+            width: 80px;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            text-align: center;
+            font-family: inherit;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        th, td {
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            color: var(--brand-black);
+            font-weight: 600;
+            font-size: 13px;
+            line-height: 1.3;
+            background: #fdfdfd;
+        }
+        tr:hover { background-color: #fcfcfc; }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+        
+        .st-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            min-width: 250px;
+        }
+        .st-group label {
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            color: #444;
+        }
+        .st-group input[type="checkbox"] {
+            margin-right: 4px;
+            accent-color: var(--brand-black);
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: var(--brand-black);
+            color: #ffffff;
+            border: 2px solid var(--brand-black);
+            cursor: pointer;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+        .btn:hover { 
+            background: #ffffff;
+            color: var(--brand-black);
+        }
+        .btn-print {
+            background: var(--brand-red);
+            border-color: var(--brand-red);
+            font-size: 16px;
+        }
+        .btn-print:hover {
+            background: var(--brand-black);
+            border-color: var(--brand-black);
+            color: #ffffff;
+        }
+        .btn-delete {
+            background: transparent;
+            color: var(--brand-red);
+            border: 1px solid var(--brand-red);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .btn-delete:hover {
+            background: var(--brand-red);
+            color: white;
+        }
+
+        .result-box {
+            background: #ffffff;
+            padding: 40px;
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--brand-red);
+            margin-top: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+        .result-box h2 {
+            margin-top: 0;
+            border: none;
+            font-size: 2em;
+            text-align: center;
+        }
+        .highlight-row {
+            background-color: #f9f9f9;
+            font-weight: 600;
+            color: var(--brand-black);
+        }
+        
+        .formula-info {
+            text-align: center;
+            padding: 15px;
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .discount-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #fafafa;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        .summary-box {
+            margin-top: 30px;
+            padding: 25px;
+            background: #fafafa;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            max-width: 500px;
+            margin-left: auto;
+        }
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+        .summary-table td {
+            padding: 8px 10px;
+            border: none;
+        }
+        .summary-table tr:hover { background-color: transparent; }
+        
+        /* Unsichtbarer Header für den Druck */
+        .print-header { display: none; }
+
+        @media (max-width: 768px) {
+            .two-columns { grid-template-columns: 1fr; }
+            .sp-number-inputs label { max-width: 100%; }
+            .year-selector select { display: block !important; margin: 15px auto 0 auto !important; }
+            .discount-container { justify-content: center; }
+            h1 { font-size: 1.6em; }
+            .summary-box { max-width: 100%; }
+        }
+
+        /* =========================================
+           KOMPAKTES DRUCK-LAYOUT
+           ========================================= */
+        @media print {
+            @page { margin: 1.5cm; }
+            body {
+                background-color: #fff;
+                padding: 0;
+                font-size: 10pt;
+                color: #000;
+            }
+            .container { max-width: 100%; box-shadow: none; padding: 0; }
+            
+            /* Print Header Layout (Logo rechts, Adresse links) */
+            .print-header {
+                display: flex !important;
+                justify-content: space-between;
+                align-items: flex-start;
+                margin-bottom: 30px;
+                width: 100%;
+            }
+            .print-sender {
+                font-size: 8pt;
+                text-decoration: underline;
+                color: #555;
+                margin-bottom: 5px;
+                white-space: pre-wrap;
+            }
+            .print-receiver {
+                font-size: 11pt;
+                font-weight: 400;
+                white-space: pre-wrap;
+            }
+            .print-logo img {
+                max-width: 250px;
+                max-height: 80px;
+                object-fit: contain;
+            }
+
+            h1 { font-size: 16pt; margin-bottom: 2px; }
+            .main-subtitle { font-size: 10pt; margin-bottom: 15px; }
+            h2 { font-size: 13pt; margin-top: 20px; margin-bottom: 10px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+            h3 { font-size: 10pt; margin-bottom: 10px; }
+            
+            .year-selector, .sp-box, .result-box, .discount-container, .summary-box {
+                padding: 10px;
+                margin-bottom: 15px;
+                border: 1px solid #ccc;
+                background: transparent !important;
+                page-break-inside: avoid;
+            }
+
+            .two-columns {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                column-gap: 20px;
+                row-gap: 2px;
+            }
+            
+            .sp-number-inputs { border-bottom: 1px dashed #ccc; margin-bottom: 10px; padding-bottom: 5px; }
+            
+            table { font-size: 9pt; }
+            th, td { padding: 6px 4px; border-bottom: 1px solid #ddd; }
+            
+            .result-box { border-top: 2px solid var(--brand-red); margin-top: 15px; }
+            .result-box h2 { font-size: 14pt; }
+            .formula-info { padding: 5px; margin-bottom: 15px; font-size: 9pt; }
+            .summary-table { font-size: 11pt; }
+            
+            /* Buttons und Eingabefelder ausblenden */
+            .no-print, .btn, .btn-delete, .personalization-box { display: none !important; }
+
+            input[type="text"], select {
+                border: none !important;
+                background: transparent !important;
+                -webkit-appearance: none;
+                appearance: none;
+                color: #000;
+                font-weight: bold;
+                padding: 0;
+            }
+            input[type="number"] {
+                border: 1px solid #ccc !important;
+                background: transparent !important;
+                font-weight: bold;
+                padding: 2px 4px;
+                width: 80px !important; 
+                text-align: right;
+            }
+            input[type="checkbox"] {
+                -webkit-appearance: auto !important;
+                appearance: auto !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="print-header" id="printHeaderContainer">
+        <div style="flex: 1; padding-top: 20px;">
+            <div id="printSender" class="print-sender"></div>
+            <div id="printReceiver" class="print-receiver"></div>
+        </div>
+        <div class="print-logo" style="flex: 1; text-align: right;">
+            <img id="printLogoImg" src="" alt="" style="display:none;">
+        </div>
+    </div>
+
+    <h1>AHO-Honorarrechner - Leistungsbild und<br>Honorierung nach Heft Nr. 17</h1>
+    <div class="main-subtitle">(Stand Juni 2022)</div>
+
+    <div class="year-selector">
+        <label for="yearSelect" style="font-weight: 600; color: var(--brand-black); font-size: 1.1em; text-transform: uppercase; letter-spacing: 0.5px;">Jahr der geplanten Beauftragung:</label>
+        <select id="yearSelect" class="form-control" style="width: 250px; display: inline-block; margin-left: 15px; font-size: 1.1em;" onchange="calculateHonorar()">
+            <option value="170" data-year="2022">2022 (Faktor f = 170)</option>
+            <option value="173" data-year="2023">2023 (Faktor f = 173)</option>
+            <option value="177" data-year="2024">2024 (Faktor f = 177)</option>
+            <option value="180" data-year="2025">2025 (Faktor f = 180)</option>
+            <option value="184" data-year="2026">2026 (Faktor f = 184)</option>
+            <option value="188" data-year="2027">2027 (Faktor f = 188)</option>
+            <option value="191" data-year="2028">2028 (Faktor f = 191)</option>
+        </select>
+    </div>
+
+    <div class="sp-box">
+        <h3>Übersicht Projekt-Schwierigkeitsbeiwerte (sP) - Gilt für das Gesamtprojekt</h3>
+        
+        <div class="sp-numbers-container">
+            <div class="sp-number-row">
+                <label for="sp1" style="cursor: pointer;">sP.01 mehr als eine Nutzung, je zusätzl. Nutzung</label>
+                <input type="number" id="sp1" min="0" value="0" oninput="calculateHonorar()">
+            </div>
+            <div class="sp-number-row">
+                <label for="sp2" style="cursor: pointer;">sP.02 Variantenauswertung, je zusätzl. Variante</label>
+                <input type="number" id="sp2" min="0" value="0" oninput="calculateHonorar()">
+            </div>
+        </div>
+        
+        <hr style="border: 0; border-top: 1px dashed var(--border-color); margin: 20px 0;">
+        
+        <div class="checkbox-group two-columns">
+            <label><input type="checkbox" id="sp3" value="0.1" onchange="calculateHonorar()"> sP.03 besondere Einsatzbed. der Feuerwehr (0.1)</label>
+            <label><input type="checkbox" id="sp4" value="0.1" onchange="calculateHonorar()"> sP.04 besondere Dokumentationsstandards (0.1)</label>
+            <label><input type="checkbox" id="sp5" value="0.1" onchange="calculateHonorar()"> sP.05 Einsatz von Datenplattformen (0.1)</label>
+            <label><input type="checkbox" id="sp6" value="0.2" onchange="calculateHonorar()"> sP.06 bes. Genehmigungsverfahren (z. B. BImSchG) (0.2)</label>
+            <label><input type="checkbox" id="sp7" value="0.3" onchange="calculateHonorar()"> sP.07 mehrstufige Verfahren (Teilausbau, HU-AFU) (0.3)</label>
+        </div>
+        
+        <div style="font-size: 13px; color: var(--text-light); margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 10px;">
+            Aktuelle Summe sP: <strong id="valSpGlobal" style="color: var(--brand-black); font-size: 1.2em;">0.00</strong>
+        </div>
+    </div>
+
+    <h2>Teilflächen erfassen & berechnen</h2>
+    <div class="table-container">
+        <table id="areasTable">
+            <thead>
+                <tr>
+                    <th style="width: 15%;">Bezeichnung</th>
+                    <th style="width: 12%;">Fläche [m²]</th>
+                    <th style="width: 20%;">Nutzung (n)</th>
+                    <th style="width: 35%;">Teilflächen-Schwierigkeitsbeiwerte (sT)</th>
+                    <th style="width: 13%;">Äquivalent<br><span style="font-weight:normal; font-size:10px;">(si & Aq)</span></th>
+                    <th class="no-print" style="width: 5%;">Aktion</th>
+                </tr>
+            </thead>
+            <tbody id="areaBody">
+                </tbody>
+        </table>
+    </div>
+    <div style="text-align: left;" class="no-print">
+        <button class="btn" onclick="addArea()">+ Teilfläche hinzufügen</button>
+    </div>
+
+    <div class="result-box">
+        <h2>Gesamthonorar (Phasen 1-9 = 100%): <span id="totalHonorar">2.600,00</span> € <span style="font-size: 0.5em; font-weight: normal; color: var(--text-light);">zzgl. MwSt.</span></h2>
+        
+        <div class="formula-info">
+            H = <strong style="color: var(--brand-black);">2.600</strong> + <strong id="valF" style="color: var(--brand-black);">173</strong> · (Σ A_qi)^(0,61)<br><br>
+            Summe aller Flächenäquivalente (Σ A_qi): <strong id="totalEq">0.00</strong> m²
+        </div>
+
+        <div class="discount-container">
+            <div>
+                <label style="cursor: pointer; display: flex; align-items: center;">
+                    <input type="checkbox" id="nebenkostenCheck" onchange="calculateHonorar()" style="accent-color: var(--brand-black); width: 18px; height: 18px; margin-right: 10px;">
+                    5% Nebenkosten nach § 14 HOAI berechnen
+                </label>
+            </div>
+            <div style="display: flex; align-items: center;">
+                <label for="discountInput" style="margin-right: 15px;">Individueller Nachlass (%):</label>
+                <input type="number" id="discountInput" class="form-control" style="width: 80px; text-align: center; font-weight: bold;" min="0" max="100" value="0" oninput="calculateHonorar()">
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table class="lph-table">
+                <thead>
+                    <tr>
+                        <th style="text-align: center;">Auswahl</th>
+                        <th>LPH</th>
+                        <th>Bezeichnung</th>
+                        <th>Anteil</th>
+                        <th style="text-align: right;">Teilhonorar zzgl. USt.</th>
+                        <th style="text-align: right; color: var(--brand-red);">Teilhonorar zzgl. USt.<br>mit Nachlass</th>
+                    </tr>
+                </thead>
+                <tbody id="lphBody">
+                    </tbody>
+            </table>
+        </div>
+
+        <div class="summary-box">
+            <table class="summary-table">
+                <tr>
+                    <td id="sumBaseLabel">Angebots-Honorar (50%):</td>
+                    <td style="text-align: right;" id="sumBase">0,00 €</td>
+                </tr>
+                <tr style="color: var(--brand-red);">
+                    <td>abzgl. Nachlass (<span id="sumDiscountPercent">0</span>%):</td>
+                    <td style="text-align: right;" id="sumDiscount">-0,00 €</td>
+                </tr>
+                <tr style="font-weight: 600; border-top: 1px solid #ddd;">
+                    <td style="padding-top: 15px;">Zwischensumme Honorar (netto):</td>
+                    <td style="text-align: right; padding-top: 15px;" id="sumNetto">0,00 €</td>
+                </tr>
+                <tr id="rowNebenkosten" style="display: none;">
+                    <td>zzgl. 5% Nebenkosten (§ 14 HOAI):</td>
+                    <td style="text-align: right;" id="sumNebenkosten">0,00 €</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <td style="padding-bottom: 15px;">Gesamtsumme (netto):</td>
+                    <td style="text-align: right; padding-bottom: 15px;" id="sumTotalNetto">0,00 €</td>
+                </tr>
+                <tr>
+                    <td style="padding-top: 15px;">zzgl. 19% MwSt.:</td>
+                    <td style="text-align: right; padding-top: 15px;" id="sumMwst">0,00 €</td>
+                </tr>
+                <tr style="border-top: 2px solid var(--brand-black); font-weight: bold; font-size: 1.2em;">
+                    <td style="padding-top: 15px;">Angebotsbetrag (brutto):</td>
+                    <td style="text-align: right; padding-top: 15px; color: var(--brand-black);" id="sumBrutto">0,00 €</td>
+                </tr>
+            </table>
+        </div>
+
+        <div style="text-align: right; margin-top: 20px;" class="no-print">
+            <button class="btn btn-print" onclick="window.print()">Angebot drucken</button>
+        </div>
+
+    </div>
+
+    <div class="personalization-box no-print">
+        <h2>Angebot personalisieren (Optional für den Druck)</h2>
+        
+        <div style="margin-bottom: 25px;">
+            <label style="font-weight: 600; display: block; margin-bottom: 8px;">Firmen-Logo hochladen (wird oben rechts gedruckt):</label>
+            <input type="file" id="logoUpload" accept="image/*" class="form-control" style="background: #fff; max-width: 400px;" onchange="handleLogoUpload(event)">
+        </div>
+        
+        <div class="two-columns">
+            <div>
+                <label style="font-weight: 600; display: block; margin-bottom: 8px;">Absender (Auftragnehmer):</label>
+                <textarea id="senderInput" class="form-control" rows="4" placeholder="Ihre Firmenadresse...&#10;Musterfirma GmbH&#10;Musterstraße 1&#10;12345 Musterstadt" oninput="updatePrintHeaders()"></textarea>
+            </div>
+            <div>
+                <label style="font-weight: 600; display: block; margin-bottom: 8px;">Empfänger (Auftraggeber):</label>
+                <textarea id="receiverInput" class="form-control" rows="4" placeholder="Adresse des Kunden...&#10;Kundenfirma AG&#10;Kundenweg 2&#10;54321 Zielstadt" oninput="updatePrintHeaders()"></textarea>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <button class="btn btn-print" onclick="window.print()">Personalisiertes Angebot drucken</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const nutzungen = [
+        { id: "N01", label: "N01: Garagen", n: 0.6 },
+        { id: "N02", label: "N02: Industriebau erdgeschossig", n: 0.7 },
+        { id: "N03", label: "N03: Industriebau mit Ebenen", n: 0.8 },
+        { id: "N04", label: "N04: Technikfläche als Nutzungseinheit", n: 0.8 },
+        { id: "N05", label: "N05: Wohnen", n: 0.9 },
+        { id: "N06", label: "N06: Messe und Ausstellung", n: 1.0 },
+        { id: "N07", label: "N07: Büro/Verwaltung", n: 1.0 },
+        { id: "N08", label: "N08: Sportstätten", n: 1.1 },
+        { id: "N09", label: "N09: Verkauf", n: 1.1 },
+        { id: "N10", label: "N10: Gaststätten", n: 1.1 },
+        { id: "N11", label: "N11: Beherbergungsbetriebe", n: 1.2 },
+        { id: "N12", label: "N12: Kindergarten, Schule, Hochschule", n: 1.2 },
+        { id: "N13", label: "N13: Physikalische Labore", n: 1.3 },
+        { id: "N14", label: "N14: Justizvollzugsanstalt", n: 1.3 },
+        { id: "N15", label: "N15: Krankenhaus, Pflegeheim", n: 1.4 },
+        { id: "N16", label: "N16: Abfertigungsgebäude von Verkehrsanlagen", n: 1.4 },
+        { id: "N17", label: "N17: Kraftwerke", n: 1.5 },
+        { id: "N18", label: "N18: Versammlungsstätten, Diskotheken", n: 1.5 },
+        { id: "N19", label: "N19: Chemisch-biologische Labore", n: 1.6 },
+        { id: "N20", label: "N20: Funktionsbereiche im Krankenhaus", n: 1.7 },
+        { id: "N21", label: "N21: Gemeinsam genutze Treppenhäuser", n: 0.5 }
+    ];
+
+    const lphPhases = [
+        { lph: "1", name: "Grundlagenermittlung", pct: 1 },
+        { lph: "2", name: "Vorplanung", pct: 15 },
+        { lph: "3", name: "Entwurfsplanung", pct: 19 },
+        { lph: "4", name: "Genehmigungsplanung", pct: 15 },
+        { lph: "5", name: "Ausführungsplanung", pct: 18 },
+        { lph: "6", name: "Vorbereiten der Vergabe", pct: 0 },
+        { lph: "7", name: "Mitwirken bei der Vergabe", pct: 0 },
+        { lph: "8", name: "Objektüberwachung", pct: 32 },
+        { lph: "9", name: "Objektbetreuung", pct: 0 },
+        { lph: "1-4", name: "Brandschutzkonzept", pct: 50 }
+    ];
+
+    let lphSelection = {
+        "1": true, "2": true, "3": true, "4": true,
+        "5": false, "6": false, "7": false, "8": false, "9": false
+    };
+
+    function toggleLPH(lphId, isChecked) {
+        if (lphId === "1-4") {
+            lphSelection["1"] = isChecked;
+            lphSelection["2"] = isChecked;
+            lphSelection["3"] = isChecked;
+            lphSelection["4"] = isChecked;
+        } else {
+            lphSelection[lphId] = isChecked;
+        }
+        calculateHonorar();
+    }
+
+    function getOptionsHTML() {
+        return nutzungen.map(n => `<option value="${n.n}">${n.label}</option>`).join('');
+    }
+
+    function addArea() {
+        const tbody = document.getElementById('areaBody');
+        const tr = document.createElement('tr');
+        
+        tr.innerHTML = `
+            <td><input type="text" class="form-control" placeholder="z. B. Wohnen"></td>
+            <td><input type="number" class="form-control area-input" min="0" value="0" oninput="calculateHonorar()"></td>
+            <td><select class="form-control n-select" onchange="calculateHonorar()">${getOptionsHTML()}</select></td>
+            <td>
+                <div class="st-group">
+                    <label><input type="checkbox" class="st-cb" value="0.1" onchange="calculateHonorar()"> sT.01 unterirdisch (0.1)</label>
+                    <label><input type="checkbox" class="st-cb" value="0.2" onchange="calculateHonorar()"> sT.02 offene Verb. (0.2)</label>
+                    <label><input type="checkbox" class="st-cb" value="0.2" onchange="calculateHonorar()"> sT.03 Bestand (0.2)</label>
+                    <label><input type="checkbox" class="st-cb" value="0.2" onchange="calculateHonorar()"> sT.04 Denkmal (0.2)</label>
+                    <label><input type="checkbox" class="st-cb" value="0.2" onchange="calculateHonorar()"> sT.05 unger. Sonderbau (0.2)</label>
+                    <label><input type="checkbox" class="st-cb" value="0.2" onchange="calculateHonorar()"> sT.06 überprop. Inst. (0.2)</label>
+                    <label><input type="checkbox" class="st-cb" value="0.3" onchange="calculateHonorar()"> sT.07 experimentell (0.3)</label>
+                </div>
+            </td>
+            <td style="font-weight:600; text-align:right;">
+                <div style="font-size:11px; color:#777; font-weight:normal; margin-bottom: 4px;">s_i = <span class="row-si">1.00</span></div>
+                A_q: <span class="row-result">0.00</span>
+            </td>
+            <td class="no-print"><button class="btn-delete" onclick="this.parentElement.parentElement.remove(); calculateHonorar();">Löschen</button></td>
+        `;
+        tbody.appendChild(tr);
+        calculateHonorar();
+    }
+
+    function calculateHonorar() {
+        const f = parseFloat(document.getElementById('yearSelect').value);
+        document.getElementById('valF').innerText = f;
+
+        // BERECHNUNG sP (Global)
+        let sumSP = 0;
+        sumSP += parseFloat(document.getElementById('sp1').value || 0) * 0.1;
+        sumSP += parseFloat(document.getElementById('sp2').value || 0) * 0.1;
+        for (let i = 3; i <= 7; i++) {
+            const cb = document.getElementById(`sp${i}`);
+            if (cb && cb.checked) sumSP += parseFloat(cb.value);
+        }
+        document.getElementById('valSpGlobal').innerText = sumSP.toFixed(2);
+
+        let totalEq = 0;
+        const rows = document.querySelectorAll('#areaBody tr');
+        
+        rows.forEach(row => {
+            const A = parseFloat(row.querySelector('.area-input').value || 0);
+            const n = parseFloat(row.querySelector('.n-select').value || 1);
+            
+            let sumST = 0;
+            const stCbs = row.querySelectorAll('.st-cb');
+            stCbs.forEach(cb => {
+                if (cb.checked) sumST += parseFloat(cb.value);
+            });
+
+            const si = (1.0 + sumSP) * (1.0 + sumST);
+            const eq = A * n * si;
+            
+            row.querySelector('.row-si').innerText = si.toFixed(2);
+            row.querySelector('.row-result').innerText = eq.toFixed(2);
+            
+            totalEq += eq;
+        });
+
+        document.getElementById('totalEq').innerText = totalEq.toFixed(2);
+
+        const H = 2600 + f * Math.pow(totalEq, 0.61);
+        
+        document.getElementById('totalHonorar').innerText = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(H);
+
+        renderLPH(H);
+    }
+
+    function renderLPH(totalHonorar) {
+        const tbody = document.getElementById('lphBody');
+        tbody.innerHTML = '';
+        
+        const discountVal = parseFloat(document.getElementById('discountInput').value) || 0;
+        const discountFactor = Math.max(0, 1 - (discountVal / 100));
+
+        let offeredHonorar = 0;
+        let offeredPct = 0;
+
+        lphPhases.forEach(phase => {
+            const cost = (totalHonorar * phase.pct) / 100;
+            const discountedCost = cost * discountFactor;
+            
+            let isChecked = false;
+            if (phase.lph === "1-4") {
+                isChecked = lphSelection["1"] && lphSelection["2"] && lphSelection["3"] && lphSelection["4"];
+            } else {
+                isChecked = lphSelection[phase.lph];
+                if (isChecked) {
+                    offeredHonorar += cost;
+                    offeredPct += phase.pct;
+                }
+            }
+            
+            const rowClass = phase.lph === "1-4" ? 'highlight-row' : '';
+            const formattedCost = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(cost);
+            const formattedDiscountedCost = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(discountedCost);
+            const discountStyle = phase.lph === "1-4" ? 'color: var(--brand-red); font-weight: bold;' : 'color: var(--brand-red);';
+            
+            tbody.innerHTML += `
+                <tr class="${rowClass}">
+                    <td style="text-align: center;">
+                        <input type="checkbox" style="accent-color: var(--brand-black); width: 16px; height: 16px; cursor: pointer;" 
+                        ${isChecked ? 'checked' : ''} onchange="toggleLPH('${phase.lph}', this.checked)">
+                    </td>
+                    <td>${phase.lph}</td>
+                    <td>${phase.name}</td>
+                    <td>${phase.pct} %</td>
+                    <td style="text-align: right;">${formattedCost} €</td>
+                    <td style="text-align: right; ${discountStyle}">${formattedDiscountedCost} €</td>
+                </tr>
+            `;
+        });
+
+        const formatEuro = (val) => new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(val) + ' €';
+
+        const hasNebenkosten = document.getElementById('nebenkostenCheck').checked;
+        
+        const discountAmount = offeredHonorar * (discountVal / 100);
+        const honorariumNetto = offeredHonorar - discountAmount;
+        
+        const nebenkostenAmount = hasNebenkosten ? (honorariumNetto * 0.05) : 0;
+        const totalNetto = honorariumNetto + nebenkostenAmount;
+        
+        const mwstAmount = totalNetto * 0.19;
+        const bruttoAmount = totalNetto + mwstAmount;
+
+        document.getElementById('sumBaseLabel').innerText = `Angebots-Honorar (${offeredPct}%):`;
+        document.getElementById('sumBase').innerText = formatEuro(offeredHonorar);
+        document.getElementById('sumDiscountPercent').innerText = discountVal;
+        document.getElementById('sumDiscount').innerText = "-" + formatEuro(discountAmount);
+        document.getElementById('sumNetto').innerText = formatEuro(honorariumNetto);
+        
+        if (hasNebenkosten) {
+            document.getElementById('rowNebenkosten').style.display = 'table-row';
+            document.getElementById('sumNebenkosten').innerText = formatEuro(nebenkostenAmount);
+        } else {
+            document.getElementById('rowNebenkosten').style.display = 'none';
+        }
+
+        document.getElementById('sumTotalNetto').innerText = formatEuro(totalNetto);
+        document.getElementById('sumMwst').innerText = formatEuro(mwstAmount);
+        document.getElementById('sumBrutto').innerText = formatEuro(bruttoAmount);
+    }
+
+    // --- FUNKTIONEN FÜR PERSONALISIERUNG & DRUCK ---
+    function updatePrintHeaders() {
+        document.getElementById('printSender').innerText = document.getElementById('senderInput').value;
+        document.getElementById('printReceiver').innerText = document.getElementById('receiverInput').value;
+    }
+
+    function handleLogoUpload(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById('printLogoImg');
+                img.src = e.target.result;
+                img.style.display = 'inline-block';
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    function setDafaultYear() {
+        const currentYear = new Date().getFullYear().toString();
+        const yearSelect = document.getElementById('yearSelect');
+        for (let option of yearSelect.options) {
+            if (option.getAttribute('data-year') === currentYear) {
+                option.selected = true;
+                break;
+            }
+        }
+    }
+
+    // Initialisierung
+    setDafaultYear();
+    addArea();
+</script>
+</body>
+</html>
